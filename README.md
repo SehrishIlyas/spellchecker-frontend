@@ -32,36 +32,35 @@ This app provides a real-time spellchecking experience backed by a server-side A
 * shadcn/ui
 * lucide-react
 
----
-
 # 🔌 **Spellchecker Backend (Required)**
 
-This frontend requires the SpellChecker API backend:
+This frontend works together with the **SpellChecker API backend**.
+You must run the backend locally before the UI can perform spellchecking.
 
-👉 **Repository:**
-[https://github.com/SKMCHRC/SpellChecker/tree/main](https://github.com/SKMCHRC/SpellChecker/tree/main)
+### 📦 **Backend Repository**
 
-### **How to Run the Backend Locally**
-
-Follow the backend repo instructions, but typically:
-
-1. Clone the backend Repo and make sure API is available:
-
-   ```sh
-   git clone https://github.com/SehrishIlyas/contextual-grammar-spellcheck.git
-   ```
-
-### **Frontend API configuration**
-
-Inside the UI, the default API URL field should be set to:
-
-```
-http://localhost:8000/api/v1/spellchecker/check
-```
-
-You can change this live in the editor’s **API URL input box**.
+➡️ **[https://github.com/SehrishIlyas/contextual-grammar-spellcheck.git](https://github.com/SehrishIlyas/contextual-grammar-spellcheck.git)**
 
 ---
+
+## 🚀 Running the Backend Locally
+
+1. Clone the backend repository:
+
+```sh
+git clone https://github.com/SehrishIlyas/contextual-grammar-spellcheck.git
+```
+
+2. Follow the instructions in the backend repo to install dependencies and start the server.
+
+Once running, the backend will expose the spellchecking API on `localhost`.
+
+---
+
+## 🔧 Frontend API Configuration
+
+The frontend communicates with the backend through API URL.
+You can update the API URL in the editor’s API URL input box to point to a different IP or port if your backend is running elsewhere—no rebuild required.
 
 # ⚡ Quick Start (Frontend)
 
