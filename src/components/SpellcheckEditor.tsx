@@ -28,7 +28,7 @@ export const SpellcheckEditor = () => {
   const [errors, setErrors] = useState<WordEntry[]>([]);
   const [isChecking, setIsChecking] = useState(false);
   const [selectedError, setSelectedError] = useState<WordEntry | null>(null);
-  const [apiUrl, setApiUrl] = useState("http://localhost:8000/api/v1/spellchecker/check");
+  const [apiUrl, setApiUrl] = useState("http://192.192.8.114:8002/api/v1/spellchecker/check");
   const debounceTimer = useRef<NodeJS.Timeout>();
   const editorRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
@@ -208,22 +208,22 @@ const applySuggestion = (error: WordEntry, suggestion: string) => {
   // Calculate length difference after replacement
   const lengthDiff = suggestion.length - error.length;
 
-  // Update text immediately
-  setText(newText);
-  setPreviousText(newText);
-
   // Remove corrected error and adjust others' indexes
   setErrors(prevErrors => {
     return prevErrors
-      .filter(e => !(e.index === error.index && e.word === error.word)) // remove this error
+      .filter(e => !(e.index === error.index && e.length === error.length && e.word === error.word)) // remove this error
       .map(e => {
         // shift only errors that come AFTER the replaced word
-        if (e.index > error.index) {
+        if (e.index >= end) {
           return { ...e, index: e.index + lengthDiff };
         }
         return e;
       });
   });
+
+  // Update text AFTER updating errors to maintain consistency
+  setText(newText);
+  setPreviousText(newText);
 
   setSelectedError(null);
 
